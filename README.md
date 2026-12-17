@@ -77,6 +77,10 @@ Swagger：<http://localhost:8083/swagger-ui.html>
 
 `a02-admin` / `a02-portal` 需要 MySQL、Redis；敏感配置全部走环境变量，见各模块 `application*.yml`，不要提交真实密钥。
 
+本地启动 `a02-admin` 时，可对照 [环境变量模板](.env.example)，在 IDE 的运行配置中找到「环境变量」，只添加需要覆盖的变量并填写实际值。
+如需使用 [application.yml](a02-app/a02-admin/src/main/resources/application.yml) 中的默认值，请省略对应变量，尤其不要将端口或 Redis 库号设为空字符串。
+应用不会自动加载 `.env` 文件，请勿把真实配置写进模板。
+
 构建校验：
 
 ```bash
